@@ -166,3 +166,21 @@ redis:
   secretAnnotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
     argocd.argoproj.io/sync-options: Prune=false
+
+# Vertical Pod Autoscaler for the Redis master; use deploy.vpa for the session manager itself
+redisVpa:
+  enabled: false
+  updateMode: "Recreate" # Off | Initial | Recreate | InPlaceOrRecreate
+  # Minimum live replicas required before VPA evicts a pod
+  # minReplicas: 1
+  containerPolicy:
+    minAllowed:
+      cpu: 10m
+      memory: 64Mi
+    maxAllowed:
+      cpu: "1"
+      memory: 1Gi
+    controlledResources:
+      - cpu
+      - memory
+    controlledValues: RequestsAndLimits # or RequestsOnly
