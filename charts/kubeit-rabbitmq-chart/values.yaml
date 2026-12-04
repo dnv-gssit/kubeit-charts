@@ -2,6 +2,24 @@
 ---
 tenantName: tenant2
 component: rabbitmq
+# Vertical Pod Autoscaler for the operator-managed StatefulSet
+vpa:
+  enabled: false
+  updateMode: "Recreate" # Off | Initial | Recreate | InPlaceOrRecreate
+  # Minimum live replicas required before VPA evicts a pod
+  # minReplicas: 1
+  containerPolicy:
+    minAllowed:
+      cpu: 10m
+      memory: 128Mi
+    maxAllowed:
+      cpu: "2"
+      memory: 4Gi
+    controlledResources:
+      - cpu
+      - memory
+    # Limits stay as set in the RabbitmqCluster, which the operator also uses for RabbitMQ's memory settings
+    controlledValues: RequestsOnly
 rabbitmqCluster:
   image: kubeitglobalsvcauxacrwe.azurecr.io/library/rabbitmq:4.1-management
   global:
