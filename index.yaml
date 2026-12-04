@@ -999,6 +999,16 @@ entries:
   kubeit-rabbitmq-chart:
   - apiVersion: v2
     appVersion: 0.2.0
+    created: "2026-12-04T19:03:53.720524666Z"
+    description: KubeIT RabbitMQ chart
+    digest: 40e1ed57d493f1f6ceb2eea75d0a030f39ba170220095c5e5e9149ef5130cab4
+    name: kubeit-rabbitmq-chart
+    type: application
+    urls:
+    - https://github.com/dnv-gssit/kubeit-charts/releases/download/kubeit-rabbitmq-chart-0.2.62/kubeit-rabbitmq-chart-0.2.62.tgz
+    version: 0.2.62
+  - apiVersion: v2
+    appVersion: 0.2.0
     created: "2026-10-20T14:59:52.968829436Z"
     description: KubeIT RabbitMQ chart
     digest: 253de311c638181c99df1fb1c95f0d2dcbec6eabbb4267efccefe7315956e628
@@ -1744,6 +1754,25 @@ entries:
   session-manager:
   - apiVersion: v2
     appVersion: 2.0.0
+    created: "2026-12-04T19:03:53.955065492Z"
+    dependencies:
+    - condition: redis.enabled
+      name: redis
+      repository: https://charts.bitnami.com/bitnami
+      version: ~21.2.9
+    - alias: deploy
+      name: kubeit-deployment-chart
+      repository: https://dnv-gssit.github.io/kubeit-charts
+      version: ~2.3.1
+    description: DNV session manager chart
+    digest: f002683171fd6e18c6fe17d2d9e71f4be5a87224ff3c16212c20c85c8dbe5e3d
+    name: session-manager
+    type: application
+    urls:
+    - https://github.com/dnv-gssit/kubeit-charts/releases/download/session-manager-1.3.0/session-manager-1.3.0.tgz
+    version: 1.3.0
+  - apiVersion: v2
+    appVersion: 2.0.0
     created: "2025-10-09T09:06:34.906216353Z"
     dependencies:
     - condition: redis.enabled
@@ -1875,4 +1904,4 @@ entries:
     urls:
     - https://github.com/dnv-gssit/kubeit-charts/releases/download/session-manager-0.0.1/session-manager-0.0.1.tgz
     version: 0.0.1
-generated: "2026-11-20T14:32:28.623629915Z"
+generated: "2026-12-04T19:03:53.955371118Z"
