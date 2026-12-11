@@ -391,6 +391,14 @@ sessionManager:
   # set to true to debug session manager envoy filters
   debugEnvoyFilters: false
 
+# DR setting, use if kubeit.drShortRegion is setup
+drSettings:
+  serviceAccount:
+    # Annotations for service account for DR e.g. to use different User Assigned Managed Identity
+    annotations: {}
+    # azure.workload.identity/client-id: 11111111-2222-3333-4444-555555555555
+    # azure.workload.identity/tenant-id: adf10e2b-b6e9-41d6-be2f-c12bb566019c
+
 # KubeIT injected values
 # https://docs.kubeit-int.dnv.com/onboarding/deployments-scenarios/?h=ingresstype#helm-chart-deployments
 # kubeit:
@@ -402,6 +410,7 @@ sessionManager:
 #   clusterColour: green
 #   ingressType: default
 #   shortRegion: we
+#   drShortRegion: swc
 #   tenantName: tenant
 #   targetRevision: main
 #   repoURL: https://github.com/example.git

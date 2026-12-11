@@ -1,0 +1,12 @@
+---
+drShortRegion: swc
+serviceAccount:
+  enabled: true
+  annotations:
+    azure.workload.identity/client-id: original
+    azure.workload.identity/tenant-id: adf10e2b-b6e9-41d6-be2f-c12bb566019c
+drSettings:
+  serviceAccount:
+    annotations:
+      azure.workload.identity/client-id: dr-settings
+      azure.workload.identity/tenant-id: adf10e2b-b6e9-41d6-be2f-c12bb566019c
