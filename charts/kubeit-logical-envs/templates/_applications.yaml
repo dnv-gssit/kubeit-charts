@@ -54,6 +54,9 @@ spec:
           clusterColour: {{ $values.clusterColour }}
           ingressType: {{ $values.ingressType }}
           shortRegion: {{ $values.shortRegion }}
+{{- if $values.drShortRegion }}
+          drShortRegion: $values.drShortRegion
+{{- end }}
           tenantName: {{ $values.tenantName }}
           targetRevision: {{ $values.targetRevision }}
           repoURL: {{ $values.repoURL }}
