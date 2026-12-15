@@ -1,5 +1,6 @@
 ---
-drShortRegion: swc
+kubeit:
+  drShortRegion: swc
 serviceAccount:
   enabled: true
   annotations:
