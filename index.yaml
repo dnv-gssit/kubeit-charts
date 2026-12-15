@@ -315,6 +315,15 @@ entries:
     version: 0.1.0
   kubeit-apps-in-env:
   - apiVersion: v2
+    created: "2026-12-15T09:31:00.577460487Z"
+    description: Deployment applications in one logical environment
+    digest: 5695a6a5b5e07d9c299bacf0e030f3ff5603af325c17aba937cd387c7e33fb4e
+    name: kubeit-apps-in-env
+    type: application
+    urls:
+    - https://github.com/dnv-gssit/kubeit-charts/releases/download/kubeit-apps-in-env-1.0.9/kubeit-apps-in-env-1.0.9.tgz
+    version: 1.0.9
+  - apiVersion: v2
     created: "2026-04-23T16:26:16.986264379Z"
     description: Deployment applications in one logical environment
     digest: 874bf5f3fdfffa0cd1c0bbf26f1f76ff089aabdd4f91ba1627b486d5e81affef
@@ -504,6 +513,15 @@ entries:
     - https://github.com/dnv-gssit/kubeit-charts/releases/download/kubeit-apps-in-env-0.0.1/kubeit-apps-in-env-0.0.1.tgz
     version: 0.0.1
   kubeit-deployment-chart:
+  - apiVersion: v2
+    created: "2026-12-15T09:31:00.830411736Z"
+    description: KubeIT service deployment chart
+    digest: 2a2636c3178dac5b69baa9aa35a99545c1742a31039538388ddabfa51fc21379
+    name: kubeit-deployment-chart
+    type: application
+    urls:
+    - https://github.com/dnv-gssit/kubeit-charts/releases/download/kubeit-deployment-chart-2.3.2/kubeit-deployment-chart-2.3.2.tgz
+    version: 2.3.2
   - apiVersion: v2
     created: "2026-11-20T14:32:28.623106967Z"
     description: KubeIT service deployment chart
@@ -816,6 +834,15 @@ entries:
     - https://github.com/dnv-gssit/kubeit-charts/releases/download/kubeit-deployment-chart-1.0.0/kubeit-deployment-chart-1.0.0.tgz
     version: 1.0.0
   kubeit-logical-envs:
+  - apiVersion: v2
+    created: "2026-12-15T09:31:01.065635418Z"
+    description: Deployment tenant's all logical envs
+    digest: ccdc3740aca15e1c19096f84f768623d9726d8ba0d4219226a848675c6bcb00a
+    name: kubeit-logical-envs
+    type: library
+    urls:
+    - https://github.com/dnv-gssit/kubeit-charts/releases/download/kubeit-logical-envs-1.0.11/kubeit-logical-envs-1.0.11.tgz
+    version: 1.0.11
   - apiVersion: v2
     created: "2026-04-23T16:26:17.138574011Z"
     description: Deployment tenant's all logical envs
@@ -1914,4 +1941,4 @@ entries:
     urls:
     - https://github.com/dnv-gssit/kubeit-charts/releases/download/session-manager-0.0.1/session-manager-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-08T20:19:16.075729764Z"
+generated: "2026-12-15T09:31:01.066316869Z"
