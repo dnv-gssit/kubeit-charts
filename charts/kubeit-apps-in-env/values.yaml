@@ -9,6 +9,9 @@
 # Short region name
 # shortRegion: we
 
+# Short DR region name (optional)
+# drShortRegion: swc
+
 # External DNS domain
 # dnsDomain: "kubeit.dnv.com"
 
@@ -80,5 +83,5 @@ applications: []
 # default service chart
 serviceChart:
   repoURL: https://dnv-gssit.github.io/kubeit-charts
-  targetRevision: 2.2.2
+  targetRevision: 2.3.2
   chart: kubeit-deployment-chart
