@@ -55,7 +55,7 @@ spec:
           ingressType: {{ $values.ingressType }}
           shortRegion: {{ $values.shortRegion }}
 {{- if $values.drShortRegion }}
-          drShortRegion: $values.drShortRegion
+          drShortRegion: {{ $values.drShortRegion }}
 {{- end }}
           tenantName: {{ $values.tenantName }}
           targetRevision: {{ $values.targetRevision }}
