@@ -835,6 +835,15 @@ entries:
     version: 1.0.0
   kubeit-logical-envs:
   - apiVersion: v2
+    created: "2026-12-15T12:59:36.611027725Z"
+    description: Deployment tenant's all logical envs
+    digest: 5cf667d856ee7df6abff9c6a855afa0d4d0f72b709f4bca9ef0561922e748e74
+    name: kubeit-logical-envs
+    type: library
+    urls:
+    - https://github.com/dnv-gssit/kubeit-charts/releases/download/kubeit-logical-envs-1.0.12/kubeit-logical-envs-1.0.12.tgz
+    version: 1.0.12
+  - apiVersion: v2
     created: "2026-12-15T09:31:01.065635418Z"
     description: Deployment tenant's all logical envs
     digest: ccdc3740aca15e1c19096f84f768623d9726d8ba0d4219226a848675c6bcb00a
@@ -1941,4 +1950,4 @@ entries:
     urls:
     - https://github.com/dnv-gssit/kubeit-charts/releases/download/session-manager-0.0.1/session-manager-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-15T09:31:01.066316869Z"
+generated: "2026-12-15T12:59:36.611451124Z"
