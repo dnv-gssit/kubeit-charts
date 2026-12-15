@@ -11,8 +11,8 @@
 {{- $color := index $logicalEnv "clusterColour" -}}
 {{- $type := index $logicalEnv "type" -}}
 {{- $targetNamespace := index $logicalEnv "namespace" -}}
-{{- if eq $region $targetRegion }}
-{{- if eq $color $targetColour }}
+{{- if eq $region $targetRegion -}}
+{{- if eq $color $targetColour -}}
 {{- $appName := printf "%s-%s" $values.tenantName $logicalEnvName | trunc 63 | trimSuffix "-" -}}
 {{- $repoURL := $values.bootstrap.appLogicalEnvChart.repoURL -}}
 {{- $chartName := $values.bootstrap.appLogicalEnvChart.chart -}}
@@ -54,9 +54,9 @@ spec:
           clusterColour: {{ $values.clusterColour }}
           ingressType: {{ $values.ingressType }}
           shortRegion: {{ $values.shortRegion }}
-{{- if $values.drShortRegion }}
+          {{- if $values.drShortRegion }}
           drShortRegion: {{ $values.drShortRegion }}
-{{- end }}
+          {{- end }}
           tenantName: {{ $values.tenantName }}
           targetRevision: {{ $values.targetRevision }}
           repoURL: {{ $values.repoURL }}
@@ -73,13 +73,13 @@ spec:
     - repoURL: {{ $values.repoURL }}
       targetRevision: {{ $values.targetRevision }}
       path: {{ $targetEnv }}/{{ $logicalEnvName }}
+    {{- end }}
   destination:
     server: https://kubernetes.default.svc
     {{- if $targetNamespace }}
     namespace: {{ $targetNamespace }}
     {{- else }}
     namespace: {{ $values.managementNamespace }}
-    {{- end }}
     {{- end }}
   syncPolicy:
     automated:
@@ -99,7 +99,7 @@ spec:
     - PrunePropagationPolicy=foreground
     - PruneLast=true
     - ServerSideApply=true
-    {{- if eq $type "manifest" }}
+  {{- if ne $type "manifest" }}
   ignoreDifferences:
     - kind: Application
       group: argoproj.io
@@ -107,8 +107,8 @@ spec:
         - '.spec.sources[]?.helm'
         - .operation
         - .spec.syncPolicy.automated.enabled
+  {{- end }}
 ---
-{{- end }}
 {{- end }}
 {{- end }}
 {{- end }}
