@@ -1035,6 +1035,16 @@ entries:
   kubeit-rabbitmq-chart:
   - apiVersion: v2
     appVersion: 0.2.0
+    created: "2026-12-16T20:57:10.828036716Z"
+    description: KubeIT RabbitMQ chart
+    digest: 81d4242050bad1648983bb2153efd77baeacae5d3095158b96f9ea9082f9dc2b
+    name: kubeit-rabbitmq-chart
+    type: application
+    urls:
+    - https://github.com/dnv-gssit/kubeit-charts/releases/download/kubeit-rabbitmq-chart-0.2.64/kubeit-rabbitmq-chart-0.2.64.tgz
+    version: 0.2.64
+  - apiVersion: v2
+    appVersion: 0.2.0
     created: "2026-12-08T20:19:16.075046832Z"
     description: KubeIT RabbitMQ chart
     digest: f2b9fcb5274774335e16f06e5dae525bb89dc7dd71c2c97cde703990416df873
@@ -1950,4 +1960,4 @@ entries:
     urls:
     - https://github.com/dnv-gssit/kubeit-charts/releases/download/session-manager-0.0.1/session-manager-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-15T12:59:36.611451124Z"
+generated: "2026-12-16T20:57:10.829484754Z"
