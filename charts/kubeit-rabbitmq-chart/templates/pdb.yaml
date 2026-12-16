@@ -1,6 +1,6 @@
 ---
 {{- if .Values.pdb.create }}
-{{- if ge .Values.rabbitmqCluster.spec.replicas 2 }}
+{{- if ge (int .Values.rabbitmqCluster.spec.replicas) 2 }}
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
