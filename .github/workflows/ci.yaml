@@ -35,12 +35,7 @@ jobs:
           for chart in charts/*; do
             if [ -f "$chart/Chart.yaml" ]; then
               echo "Updating dependencies for $chart"
-              for attempt in 1 2 3 4 5; do
-                helm dependency update "$chart" && break
-                if [ "$attempt" -eq 5 ]; then exit 1; fi
-                echo "Retrying in $((attempt * 30))s (attempt $attempt failed)"
-                sleep $((attempt * 30))
-              done
+              helm dependency update "$chart"
             fi
           done
 
