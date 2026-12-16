@@ -3,7 +3,6 @@
 {{- $shareName := .Values.persistentVolume.static.shareName }}
 {{- $handleBase := .Values.persistentVolume.static.volumeHandle }}
 {{- if .Values.persistentVolume.static.perClusterSubDir }}
-{{- $shareName = printf "%s/%s" $shareName .Values.clusterColour }}
 {{- $handleBase = printf "%s#%s" $handleBase .Values.clusterColour }}
 {{- end }}
 {{- range $i := until (int .Values.rabbitmqCluster.spec.replicas) }}

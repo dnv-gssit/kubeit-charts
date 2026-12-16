@@ -53,6 +53,9 @@ spec:
                 {{- if .Values.persistentVolume.external }}
                   - mountPath: /var/lib/rabbitmq/mnesia/
                     name: {{ .Values.rabbitmqCluster.spec.containers.volumeMount.name }}
+                    {{- if .Values.persistentVolume.static.perClusterSubDir }}
+                    subPath: {{ .Values.clusterColour }}
+                    {{- end }}
                 {{- end }}
                 {{- if .Values.persistentVolume.env }}
                 env:
@@ -87,6 +90,9 @@ spec:
                 {{- if .Values.persistentVolume.external }}
                   - mountPath: /var/lib/rabbitmq/mnesia/
                     name: {{ .Values.rabbitmqCluster.spec.initContainers.volumeMount.name }}
+                    {{- if .Values.persistentVolume.static.perClusterSubDir }}
+                    subPath: {{ .Values.clusterColour }}
+                    {{- end }}
                 {{- end }}
             volumes:
               - name: rabbitmq-tmp
