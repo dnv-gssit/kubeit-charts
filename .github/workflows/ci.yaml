@@ -24,12 +24,17 @@ jobs:
       - name: Set up chart-testing
         uses: helm/chart-testing-action@0d28d3144d3a25ea2cc349d6e59901c4ff469b3b  # v2.7.0
 
+      - name: Log in to Docker Hub
+        env:
+          DOCKERHUB_USER: ${{ secrets.DOCKERHUB_USER }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: echo "$DOCKERHUB_TOKEN" | helm registry login registry-1.docker.io -u "$DOCKERHUB_USER" --password-stdin
+
       - name: Update dependencies for each chart
         run: |
           for chart in charts/*; do
             if [ -f "$chart/Chart.yaml" ]; then
               echo "Updating dependencies for $chart"
-              # Docker Hub (bitnami OCI) rate-limits anonymous pulls with 429s
               for attempt in 1 2 3 4 5; do
                 helm dependency update "$chart" && break
                 if [ "$attempt" -eq 5 ]; then exit 1; fi

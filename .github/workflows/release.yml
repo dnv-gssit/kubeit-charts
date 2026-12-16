@@ -26,6 +26,12 @@ jobs:
         with:
           version: v3.8.1
 
+      - name: Log in to Docker Hub
+        env:
+          DOCKERHUB_USER: ${{ secrets.DOCKERHUB_USER }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: echo "$DOCKERHUB_TOKEN" | helm registry login registry-1.docker.io -u "$DOCKERHUB_USER" --password-stdin
+
       - name: Update dependencies for each chart
         run: |
           for chart in charts/*; do
