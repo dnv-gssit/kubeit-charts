@@ -17,11 +17,11 @@ spec:
 {{- end }}
   resources:
     requests:
-      cpu: {{ .Values.rabbitmqCluster.spec.resources.requests.cpu }}
-      memory: {{ .Values.rabbitmqCluster.spec.resources.requests.memory }}
+      cpu: {{ .Values.rabbitmqCluster.spec.resources.requests.cpu | quote }}
+      memory: {{ .Values.rabbitmqCluster.spec.resources.requests.memory | quote }}
     limits:
-      memory: {{ .Values.rabbitmqCluster.spec.resources.limits.memory }}
-      cpu: {{ .Values.rabbitmqCluster.spec.resources.limits.cpu }}
+      memory: {{ .Values.rabbitmqCluster.spec.resources.limits.memory | quote }}
+      cpu: {{ .Values.rabbitmqCluster.spec.resources.limits.cpu | quote }}
   override:
     service:
       metadata:

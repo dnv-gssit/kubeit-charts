@@ -64,11 +64,11 @@ spec:
   replicas: 1
   resources:
     requests:
-      cpu: 500m
-      memory: 500Mi
+      cpu: "500m"
+      memory: "500Mi"
     limits:
-      memory: 800Mi
-      cpu: 800m
+      memory: "800Mi"
+      cpu: "1"
   override:
     service:
       metadata:

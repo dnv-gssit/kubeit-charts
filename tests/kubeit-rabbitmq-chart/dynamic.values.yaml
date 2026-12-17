@@ -3,6 +3,10 @@ persistentVolume:
   external: false
 rabbitmqCluster:
   defaultUserSecret: ""
+  spec:
+    resources:
+      limits:
+        cpu: "1"
 externalSecrets: []
 pdb:
   create: true
