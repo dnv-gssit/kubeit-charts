@@ -27,8 +27,6 @@ spec:
       metadata:
         labels:
           {{- include "kubeit-rabbit-chart.selectorLabels" . | nindent 10 }}
-    # The operator manages the service account and capabilities; only override
-    # pod and container settings accepted by the RabbitMQ CRD webhook.
     statefulSet:
       spec:
         template:
@@ -43,6 +41,8 @@ spec:
                   allowPrivilegeEscalation: false
                   privileged: false
                   readOnlyRootFilesystem: true
+                  capabilities:
+                    drop: ["ALL"]
                 volumeMounts:
                   - mountPath: /tmp
                     name: rabbitmq-tmp
@@ -74,6 +74,8 @@ spec:
                   privileged: false
                   runAsNonRoot: true
                   readOnlyRootFilesystem: true
+                  capabilities:
+                    drop: ["ALL"]
                 resources:
                   requests:
                     cpu: 20m
