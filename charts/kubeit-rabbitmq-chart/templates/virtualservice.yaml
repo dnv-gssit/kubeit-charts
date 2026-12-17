@@ -51,30 +51,7 @@ spec:
       - X-Custom-Header
       maxAge: "24h"
     {{- end }}
----
-apiVersion: networking.istio.io/v1beta1
-kind: VirtualService
-metadata:
-  name: {{ include "kubeit-rabbit-chart.fullname" . | trunc 55 | trimSuffix "-" }}-tcp
-spec:
-  gateways:
-  - {{ $useGateway }}
-  hosts:
-  {{- if .Values.virtualService.hosts }}
-  {{- range .Values.virtualService.hosts }}
-  - {{ . }}
-  {{- end }}
-  {{- else }}
-  - {{ include "internaldns.host" . }}
-  {{- end }}
-  tcp:
-  - match:
-    - port: {{ .Values.service.tcpPort }}
-    route:
-    - destination:
-        host: {{ printf "%s-%s" .Release.Name .Values.tenantName }}.{{ .Release.Namespace }}.svc.cluster.local
-        port:
-          number: {{ .Values.service.tcpPort }}
+{{- if .Values.rabbitmqCluster.tls.enabled }}
 ---
 apiVersion: networking.istio.io/v1beta1
 kind: VirtualService
@@ -107,4 +84,5 @@ spec:
         host: {{ printf "%s-%s" .Release.Name .Values.tenantName }}.{{ .Release.Namespace }}.svc.cluster.local
         port:
           number: {{ .Values.service.amqpsPort }}
+{{- end }}
 {{- end }}

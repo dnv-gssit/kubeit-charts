@@ -1,8 +1,14 @@
-{{- if .Values.persistentVolume.static.enabled }}
+{{- if .Values.persistentVolume.external }}
+{{- if not .Values.persistentVolume.static.enabled }}
+{{- fail "persistentVolume.external requires static.enabled=true; set external=false for dynamic provisioning" }}
+{{- end }}
 {{- $scName := include "kubeit-rabbit-chart.storageClassName" . }}
-{{- $shareName := .Values.persistentVolume.static.shareName }}
-{{- $handleBase := .Values.persistentVolume.static.volumeHandle }}
+{{- $shareName := required "persistentVolume.static.shareName is required" .Values.persistentVolume.static.shareName }}
+{{- $handleBase := required "persistentVolume.static.volumeHandle is required" .Values.persistentVolume.static.volumeHandle }}
 {{- if .Values.persistentVolume.static.perClusterSubDir }}
+{{- if not (has .Values.clusterColour (list "blue" "green")) }}
+{{- fail "clusterColour must be blue or green when perClusterSubDir is enabled" }}
+{{- end }}
 {{- $handleBase = printf "%s#%s" $handleBase .Values.clusterColour }}
 {{- end }}
 {{- range $i := until (int .Values.rabbitmqCluster.spec.replicas) }}
@@ -35,10 +41,9 @@ spec:
     # each replica's handle distinct while still pointing at the same Azure File share.
     volumeHandle: {{ printf "%s#server-%d" $handleBase $i }}
     volumeAttributes:
-      resourceGroup: {{ $.Values.persistentVolume.static.resourceGroup }}
-      storageAccount: {{ $.Values.persistentVolume.static.storageAccount }}
-      # May include a sub-path ("share/subdir"); the CSI driver mounts that directory.
-      shareName: {{ $shareName }}
+      resourceGroup: {{ required "persistentVolume.static.resourceGroup is required" $.Values.persistentVolume.static.resourceGroup | quote }}
+      storageAccount: {{ required "persistentVolume.static.storageAccount is required" $.Values.persistentVolume.static.storageAccount | quote }}
+      shareName: {{ $shareName | quote }}
       {{- if $.Values.persistentVolume.static.subscriptionID }}
       subscriptionID: {{ $.Values.persistentVolume.static.subscriptionID }}
       {{- end }}

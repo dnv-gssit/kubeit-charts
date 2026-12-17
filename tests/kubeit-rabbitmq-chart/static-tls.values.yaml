@@ -1,0 +1,27 @@
+---
+clusterColour: green
+persistentVolume:
+  storageClass:
+    perRelease: true
+  static:
+    resourceGroup: example-rg
+    storageAccount: examplestorage
+    shareName: rabbitmq
+    volumeHandle: example-rg#examplestorage#rabbitmq
+    perClusterSubDir: true
+  workloadIdentity:
+    clientID: 00000000-0000-0000-0000-000000000000
+  persistentVolumeReclaimPolicy: Retain
+rabbitmqCluster:
+  defaultUserSecret: ""
+  spec:
+    replicas: 3
+  tls:
+    enabled: true
+  additionalPlugins:
+    - rabbitmq_shovel
+    - rabbitmq_federation
+externalSecrets: []
+pdb:
+  create: true
+  minAvailable: 2

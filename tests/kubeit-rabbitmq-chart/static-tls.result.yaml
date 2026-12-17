@@ -1,0 +1,501 @@
+---
+# Source: kubeit-rabbitmq-chart/templates/pdb.yaml
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: release-name-pdb
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: release-name-tenant2
+---
+# Source: kubeit-rabbitmq-chart/templates/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: rabbitmq-sa
+  labels:
+    helm.sh/chart: kubeit-rabbitmq-chart-0.2.67
+    app.kubernetes.io/name: "release-name-tenant2"
+    app.kubernetes.io/component: rabbitmq
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+    azure.workload.identity/tenant-id: adf10e2b-b6e9-41d6-be2f-c12bb566019c
+---
+# Source: kubeit-rabbitmq-chart/templates/persistentVolume.yaml
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: azurefile-csi-tenant2-release-name-rmq-pv-0
+  labels:
+    helm.sh/chart: kubeit-rabbitmq-chart-0.2.67
+    app.kubernetes.io/name: "release-name-tenant2"
+    app.kubernetes.io/component: rabbitmq
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  capacity:
+    storage: 2Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  # Empty string = static binding; no StorageClass object is required.
+  storageClassName: ""
+  mountOptions:
+    - dir_mode=0777
+    - file_mode=0777
+    - uid=1001
+    - gid=999
+    - mfsymlinks
+    - cache=strict
+    - nosharesock
+    - nobrl
+    - actimeo=30
+  csi:
+    driver: file.csi.azure.com
+    # volumeHandle must be unique per PV in the cluster; the trailing ordinal keeps
+    # each replica's handle distinct while still pointing at the same Azure File share.
+    volumeHandle: example-rg#examplestorage#rabbitmq#green#server-0
+    volumeAttributes:
+      resourceGroup: "example-rg"
+      storageAccount: "examplestorage"
+      shareName: "rabbitmq"
+      clientID: 00000000-0000-0000-0000-000000000000
+      mountWithWorkloadIdentityToken: "true"
+---
+# Source: kubeit-rabbitmq-chart/templates/persistentVolume.yaml
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: azurefile-csi-tenant2-release-name-rmq-pv-1
+  labels:
+    helm.sh/chart: kubeit-rabbitmq-chart-0.2.67
+    app.kubernetes.io/name: "release-name-tenant2"
+    app.kubernetes.io/component: rabbitmq
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  capacity:
+    storage: 2Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  # Empty string = static binding; no StorageClass object is required.
+  storageClassName: ""
+  mountOptions:
+    - dir_mode=0777
+    - file_mode=0777
+    - uid=1001
+    - gid=999
+    - mfsymlinks
+    - cache=strict
+    - nosharesock
+    - nobrl
+    - actimeo=30
+  csi:
+    driver: file.csi.azure.com
+    # volumeHandle must be unique per PV in the cluster; the trailing ordinal keeps
+    # each replica's handle distinct while still pointing at the same Azure File share.
+    volumeHandle: example-rg#examplestorage#rabbitmq#green#server-1
+    volumeAttributes:
+      resourceGroup: "example-rg"
+      storageAccount: "examplestorage"
+      shareName: "rabbitmq"
+      clientID: 00000000-0000-0000-0000-000000000000
+      mountWithWorkloadIdentityToken: "true"
+---
+# Source: kubeit-rabbitmq-chart/templates/persistentVolume.yaml
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: azurefile-csi-tenant2-release-name-rmq-pv-2
+  labels:
+    helm.sh/chart: kubeit-rabbitmq-chart-0.2.67
+    app.kubernetes.io/name: "release-name-tenant2"
+    app.kubernetes.io/component: rabbitmq
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  capacity:
+    storage: 2Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  # Empty string = static binding; no StorageClass object is required.
+  storageClassName: ""
+  mountOptions:
+    - dir_mode=0777
+    - file_mode=0777
+    - uid=1001
+    - gid=999
+    - mfsymlinks
+    - cache=strict
+    - nosharesock
+    - nobrl
+    - actimeo=30
+  csi:
+    driver: file.csi.azure.com
+    # volumeHandle must be unique per PV in the cluster; the trailing ordinal keeps
+    # each replica's handle distinct while still pointing at the same Azure File share.
+    volumeHandle: example-rg#examplestorage#rabbitmq#green#server-2
+    volumeAttributes:
+      resourceGroup: "example-rg"
+      storageAccount: "examplestorage"
+      shareName: "rabbitmq"
+      clientID: 00000000-0000-0000-0000-000000000000
+      mountWithWorkloadIdentityToken: "true"
+---
+# Source: kubeit-rabbitmq-chart/templates/persistentVolume.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: persistence-release-name-tenant2-server-0
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  labels:
+    helm.sh/chart: kubeit-rabbitmq-chart-0.2.67
+    app.kubernetes.io/name: "release-name-tenant2"
+    app.kubernetes.io/component: rabbitmq
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  resources:
+    requests:
+      storage: 2Gi
+  volumeName: azurefile-csi-tenant2-release-name-rmq-pv-0
+---
+# Source: kubeit-rabbitmq-chart/templates/persistentVolume.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: persistence-release-name-tenant2-server-1
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  labels:
+    helm.sh/chart: kubeit-rabbitmq-chart-0.2.67
+    app.kubernetes.io/name: "release-name-tenant2"
+    app.kubernetes.io/component: rabbitmq
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  resources:
+    requests:
+      storage: 2Gi
+  volumeName: azurefile-csi-tenant2-release-name-rmq-pv-1
+---
+# Source: kubeit-rabbitmq-chart/templates/persistentVolume.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: persistence-release-name-tenant2-server-2
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  labels:
+    helm.sh/chart: kubeit-rabbitmq-chart-0.2.67
+    app.kubernetes.io/name: "release-name-tenant2"
+    app.kubernetes.io/component: rabbitmq
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  resources:
+    requests:
+      storage: 2Gi
+  volumeName: azurefile-csi-tenant2-release-name-rmq-pv-2
+---
+# Source: kubeit-rabbitmq-chart/templates/peer-discovery-rbac.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: rabbitmq-sa-peer-discovery
+  labels:
+    helm.sh/chart: kubeit-rabbitmq-chart-0.2.67
+    app.kubernetes.io/name: "release-name-tenant2"
+    app.kubernetes.io/component: rabbitmq
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+rules:
+  - apiGroups: [""]
+    resources: ["endpoints"]
+    verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create"]
+---
+# Source: kubeit-rabbitmq-chart/templates/peer-discovery-rbac.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: rabbitmq-sa-peer-discovery
+  labels:
+    helm.sh/chart: kubeit-rabbitmq-chart-0.2.67
+    app.kubernetes.io/name: "release-name-tenant2"
+    app.kubernetes.io/component: rabbitmq
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: rabbitmq-sa-peer-discovery
+subjects:
+  - kind: ServiceAccount
+    name: rabbitmq-sa
+    namespace: default
+---
+# Source: kubeit-rabbitmq-chart/templates/destinationrule.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: release-name-kubeit-rabbitmq-chart
+  labels:
+    helm.sh/chart: kubeit-rabbitmq-chart-0.2.67
+    app.kubernetes.io/name: "release-name-tenant2"
+    app.kubernetes.io/component: rabbitmq
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    argocd.argoproj.io/sync-wave: "4"
+spec:
+  host: release-name-tenant2.default.svc.cluster.local
+  trafficPolicy:
+    loadBalancer:
+      simple: LEAST_CONN
+    connectionPool:
+      tcp:
+        maxConnections: 1000
+---
+# Source: kubeit-rabbitmq-chart/templates/peerauthentication.yaml
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: release-name-kubeit-rabbitmq-chart
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: "release-name-tenant2"
+      app.kubernetes.io/component: rabbitmq
+  mtls:
+    mode: PERMISSIVE
+---
+# Source: kubeit-rabbitmq-chart/templates/rabbitmq-cluster.yaml
+apiVersion: rabbitmq.com/v1beta1
+kind: RabbitmqCluster
+metadata:
+  name: release-name-tenant2
+  labels:
+    helm.sh/chart: kubeit-rabbitmq-chart-0.2.67
+    app.kubernetes.io/name: "release-name-tenant2"
+    app.kubernetes.io/component: rabbitmq
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  image: kubeitglobalsvcauxacrwe.azurecr.io/library/rabbitmq:4.1-management
+  replicas: 3
+  resources:
+    requests:
+      cpu: 500m
+      memory: 500Mi
+    limits:
+      memory: 800Mi
+      cpu: 800m
+  override:
+    service:
+      metadata:
+        labels:
+          app.kubernetes.io/name: "release-name-tenant2"
+          app.kubernetes.io/component: rabbitmq
+    # The operator manages the service account and capabilities; only override
+    # pod and container settings accepted by the RabbitMQ CRD webhook.
+    statefulSet:
+      spec:
+        template:
+          spec:
+            securityContext:
+              runAsUser: 1001
+              runAsNonRoot: true
+              runAsGroup: 999
+            containers:
+              - name: rabbitmq
+                securityContext:
+                  allowPrivilegeEscalation: false
+                  privileged: false
+                  readOnlyRootFilesystem: true
+                volumeMounts:
+                  - mountPath: /tmp
+                    name: rabbitmq-tmp
+                  - mountPath: /var/lib/rabbitmq/mnesia/
+                    name: persistence
+                    subPath: green
+                command: ["/bin/sh", "-ec"]
+                args:
+                  - |
+                    ulimit -n 65536
+                    exec rabbitmq-server
+            initContainers:
+              - name: setup-container
+                securityContext:
+                  allowPrivilegeEscalation: false
+                  privileged: false
+                  runAsNonRoot: true
+                  readOnlyRootFilesystem: true
+                resources:
+                  requests:
+                    cpu: 20m
+                    memory: 32Mi
+                  limits:
+                    memory: 50Mi
+                volumeMounts:
+                  - mountPath: /tmp
+                    name: rabbitmq-tmp
+                  - mountPath: /var/lib/rabbitmq/mnesia/
+                    name: persistence
+                    subPath: green
+            volumes:
+              - name: rabbitmq-tmp
+                emptyDir: {}
+        volumeClaimTemplates:
+          - apiVersion: v1
+            kind: PersistentVolumeClaim
+            spec:
+              accessModes:
+                - ReadWriteMany
+              # Empty string = static binding: no dynamic provisioning, bind to a
+              # pre-created static PersistentVolume instead of a StorageClass.
+              storageClassName: ""
+              resources:
+                requests:
+                  storage: 2Gi
+            metadata:
+              name: persistence
+  rabbitmq:
+    additionalConfig: |
+      log.console.level = info
+      channel_max = 1700
+      default_user_tags.administrator = true
+      cluster_formation.peer_discovery_backend = rabbit_peer_discovery_k8s
+      cluster_formation.k8s.host = kubernetes.default.svc.cluster.local
+    additionalPlugins:
+      - rabbitmq_shovel
+      - rabbitmq_federation
+  terminationGracePeriodSeconds: 60
+  tls:
+    secretName: rabbitmq-tls
+  persistence:
+    storage: 2Gi
+    # Empty string = static binding to the pre-created PersistentVolume(s).
+    storageClassName: ""
+  service:
+    type: ClusterIP
+---
+# Source: kubeit-rabbitmq-chart/templates/servicemonitor.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: sm-release-name-tenant2
+  labels:
+    helm.sh/chart: kubeit-rabbitmq-chart-0.2.67
+    app.kubernetes.io/name: "release-name-tenant2"
+    app.kubernetes.io/component: rabbitmq
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+    tenant: tenant2
+spec:
+  endpoints:
+  - port: prometheus-tls
+    scheme: https
+    interval: 5m
+    scrapeTimeout: 1m
+    tlsConfig:
+      caFile: /etc/prom-certs/root-cert.pem
+      certFile: /etc/prom-certs/cert-chain.pem
+      keyFile: /etc/prom-certs/key.pem
+      insecureSkipVerify: true
+  - port: prometheus-tls
+    scheme: https
+    path: /metrics/detailed
+    params:
+      family:
+        - queue_coarse_metrics
+        - queue_metrics
+    interval: 5m
+    scrapeTimeout: 1m
+    tlsConfig:
+      caFile: /etc/prom-certs/root-cert.pem
+      certFile: /etc/prom-certs/cert-chain.pem
+      keyFile: /etc/prom-certs/key.pem
+      insecureSkipVerify: true
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: rabbitmq
+  namespaceSelector:
+    matchNames:
+      - default
+---
+# Source: kubeit-rabbitmq-chart/templates/virtualservice.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: release-name-kubeit-rabbitmq-chart-ui
+spec:
+  gateways:
+  - istio-system/global-internaluse-gateway
+  hosts:
+  - rabbitmq-tenant2-release-name.green.we.dev.kubeit-int.dnv.com
+  http:
+  - match:
+    - uri:
+        prefix: /
+    route:
+    - destination:
+        host: release-name-tenant2.default.svc.cluster.local
+        port:
+          number: 15672
+    timeout: 30s
+    retries:
+      attempts: 5
+      perTryTimeout: 10s
+      retryOn: "503,504,reset,connect-failure,refused-stream"
+---
+# Source: kubeit-rabbitmq-chart/templates/virtualservice.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: release-name-kubeit-rabbitmq-chart-amqps
+spec:
+  gateways:
+  - istio-system/global-internaluse-gateway
+  hosts:
+  - rabbitmq-tenant2-release-name.green.we.dev.kubeit-int.dnv.com
+  tls:
+  - match:
+    - port: 5671
+      sniHosts:
+      - rabbitmq-tenant2-release-name.green.we.dev.kubeit-int.dnv.com
+    route:
+    - destination:
+        host: release-name-tenant2.default.svc.cluster.local
+        port:
+          number: 5671
