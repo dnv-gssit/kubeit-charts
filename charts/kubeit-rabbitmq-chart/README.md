@@ -272,6 +272,28 @@ ssl_options.fail_if_no_peer_cert = false
 ssl_options.verify = verify_none
 ```
 
+To create the Certificate in Azure KV run the script ./scripts/create-rabbitmq-tls-cert.sh
+It creates a self-signed RSA 2048, valid for 24 months. Exportable PEM format compatible with External Secrets.
+
+```
+./scripts/create-rabbitmq-tls-cert.sh [--dry-run] \
+  <subscription-id> \
+  <key-vault-name> \
+  <certificate-name> \
+  <ingress-fqdn> \
+  <rabbitmq-cluster-name> \
+  <namespace>
+
+
+./scripts/create-rabbitmq-tls-cert.sh  \
+  b59754ee-bb2f-4aee-a19b-584dc0f63736 \
+  tstpuse2key01spishared \
+  spi-rabbitmq-cs-us-tls-cert \
+  rabbitmq-spi-cs-us.eus2.nonprod.kubeit-int.dnv.com \
+  rabbitmq-cs-us-spi \
+  spi-cs-us-rabbitmq
+
+```
 
 ## Rabbitmq Default User Credentials
 
