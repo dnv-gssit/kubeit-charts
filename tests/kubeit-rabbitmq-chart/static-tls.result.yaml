@@ -16,7 +16,6 @@ kind: ServiceAccount
 metadata:
   name: rabbitmq-sa
   labels:
-    helm.sh/chart: kubeit-rabbitmq-chart-0.2.68
     app.kubernetes.io/name: "release-name-tenant2"
     app.kubernetes.io/component: rabbitmq
     app.kubernetes.io/version: "0.2.0"
@@ -31,7 +30,6 @@ kind: PersistentVolume
 metadata:
   name: azurefile-csi-tenant2-release-name-rmq-pv-0
   labels:
-    helm.sh/chart: kubeit-rabbitmq-chart-0.2.68
     app.kubernetes.io/name: "release-name-tenant2"
     app.kubernetes.io/component: rabbitmq
     app.kubernetes.io/version: "0.2.0"
@@ -74,7 +72,6 @@ kind: PersistentVolume
 metadata:
   name: azurefile-csi-tenant2-release-name-rmq-pv-1
   labels:
-    helm.sh/chart: kubeit-rabbitmq-chart-0.2.68
     app.kubernetes.io/name: "release-name-tenant2"
     app.kubernetes.io/component: rabbitmq
     app.kubernetes.io/version: "0.2.0"
@@ -117,7 +114,6 @@ kind: PersistentVolume
 metadata:
   name: azurefile-csi-tenant2-release-name-rmq-pv-2
   labels:
-    helm.sh/chart: kubeit-rabbitmq-chart-0.2.68
     app.kubernetes.io/name: "release-name-tenant2"
     app.kubernetes.io/component: rabbitmq
     app.kubernetes.io/version: "0.2.0"
@@ -162,7 +158,6 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "0"
   labels:
-    helm.sh/chart: kubeit-rabbitmq-chart-0.2.68
     app.kubernetes.io/name: "release-name-tenant2"
     app.kubernetes.io/component: rabbitmq
     app.kubernetes.io/version: "0.2.0"
@@ -184,7 +179,6 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "0"
   labels:
-    helm.sh/chart: kubeit-rabbitmq-chart-0.2.68
     app.kubernetes.io/name: "release-name-tenant2"
     app.kubernetes.io/component: rabbitmq
     app.kubernetes.io/version: "0.2.0"
@@ -206,7 +200,6 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "0"
   labels:
-    helm.sh/chart: kubeit-rabbitmq-chart-0.2.68
     app.kubernetes.io/name: "release-name-tenant2"
     app.kubernetes.io/component: rabbitmq
     app.kubernetes.io/version: "0.2.0"
@@ -226,7 +219,6 @@ kind: Role
 metadata:
   name: rabbitmq-sa-peer-discovery
   labels:
-    helm.sh/chart: kubeit-rabbitmq-chart-0.2.68
     app.kubernetes.io/name: "release-name-tenant2"
     app.kubernetes.io/component: rabbitmq
     app.kubernetes.io/version: "0.2.0"
@@ -247,7 +239,6 @@ kind: RoleBinding
 metadata:
   name: rabbitmq-sa-peer-discovery
   labels:
-    helm.sh/chart: kubeit-rabbitmq-chart-0.2.68
     app.kubernetes.io/name: "release-name-tenant2"
     app.kubernetes.io/component: rabbitmq
     app.kubernetes.io/version: "0.2.0"
@@ -269,7 +260,6 @@ kind: DestinationRule
 metadata:
   name: release-name-kubeit-rabbitmq-chart
   labels:
-    helm.sh/chart: kubeit-rabbitmq-chart-0.2.68
     app.kubernetes.io/name: "release-name-tenant2"
     app.kubernetes.io/component: rabbitmq
     app.kubernetes.io/version: "0.2.0"
@@ -304,7 +294,6 @@ kind: RabbitmqCluster
 metadata:
   name: release-name-tenant2
   labels:
-    helm.sh/chart: kubeit-rabbitmq-chart-0.2.68
     app.kubernetes.io/name: "release-name-tenant2"
     app.kubernetes.io/component: rabbitmq
     app.kubernetes.io/version: "0.2.0"
@@ -418,7 +407,6 @@ kind: ServiceMonitor
 metadata:
   name: sm-release-name-tenant2
   labels:
-    helm.sh/chart: kubeit-rabbitmq-chart-0.2.68
     app.kubernetes.io/name: "release-name-tenant2"
     app.kubernetes.io/component: rabbitmq
     app.kubernetes.io/version: "0.2.0"
