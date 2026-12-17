@@ -1,0 +1,8 @@
+---
+persistentVolume:
+  external: false
+rabbitmqCluster:
+  defaultUserSecret: ""
+externalSecrets: []
+pdb:
+  create: true

@@ -22,12 +22,6 @@ vpa:
     controlledValues: RequestsOnly
 rabbitmqCluster:
   image: kubeitglobalsvcauxacrwe.azurecr.io/library/rabbitmq:4.1-management
-  global:
-    security:
-      allowInsecureImages: true
-  metadata:
-  # name of the RabbitMQ cluster
-    name: testmq-tenant
   spec:
     replicas: 1
     nofile:
@@ -71,13 +65,12 @@ persistentVolume:
   # via the file.csi.azure.com CSI driver (static provisioning).
   # Set to false to use AKS built-in storage classes.
   external: true
-  # Naming for the StorageClass used to bind the static PersistentVolume to its PVC.
-  # No StorageClass object is created — this name is only a binding label between PV and PVC.
+  # Static PV name prefix only; PVCs bind by volumeName without a StorageClass.
   storageClass:
     # Set to true to generate a per-release name so multiple RabbitMQ installs
     # (dev/test/per environment) can coexist in the same cluster without name collisions.
     perRelease: false
-    # Optional: override the StorageClass name used for binding.
+    # Changing this prefix renames existing PVs.
     name: ""
   # Storage account secret used by the static PersistentVolume when workload identity
   # This secret must exist in the namespace specified by `namespace`.
@@ -85,7 +78,7 @@ persistentVolume:
     name: rabbitmq-storageaccount-secret
     # Optional: set to a shared namespace if you keep the secret in a single tenant namespace.
     namespace: ""
-  # set the storage class name
+  # Used only for dynamic provisioning (external: false).
   storageClassName: azurefile-csi
   capacity:
   # configure PVC size
@@ -177,12 +170,9 @@ pdb:
   minAvailable: 1
 
 service:
-  create: true
   type: ClusterIP
   uiPort: 15672
-  tcpPort: 5672
   amqpsPort: 5671
-  httpPort: 15672
 
 virtualService:
   create: true
@@ -211,14 +201,9 @@ serviceAccount:
   create: true
   # Annotations to add to the service account using workload identity
   annotations:
-    azure.workload.identity/client-id: <CLIENT_ID>
     azure.workload.identity/tenant-id: adf10e2b-b6e9-41d6-be2f-c12bb566019c
   name: "rabbitmq-sa"
-  # When persistentVolume.external is true, the RabbitMQ pods run under this service
-  # account instead of the operator-created "<cluster>-server" account. The operator's
-  # peer-discovery RBAC is bound to that operator account, so it does not cover this one.
-  # Set to true to create a Role/RoleBinding granting this service account the
-  # permissions required by rabbit_peer_discovery_k8s (needed for multi-node clusters).
+  # Grants this account peer discovery permissions; the operator selects the pod account.
   peerDiscoveryRBAC: true
 
 # SecretStore is definition how to access Azure Key Vault
