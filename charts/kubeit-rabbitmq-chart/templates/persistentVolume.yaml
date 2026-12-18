@@ -6,10 +6,11 @@
 {{- $shareName := required "persistentVolume.static.shareName is required" .Values.persistentVolume.static.shareName }}
 {{- $handleBase := required "persistentVolume.static.volumeHandle is required" .Values.persistentVolume.static.volumeHandle }}
 {{- if .Values.persistentVolume.static.perClusterSubDir }}
-{{- if not (has .Values.clusterColour (list "blue" "green")) }}
+{{- $colour := include "kubeit-rabbit-chart.clusterColour" . }}
+{{- if not (has $colour (list "blue" "green")) }}
 {{- fail "clusterColour must be blue or green when perClusterSubDir is enabled" }}
 {{- end }}
-{{- $handleBase = printf "%s#%s" $handleBase .Values.clusterColour }}
+{{- $handleBase = printf "%s#%s" $handleBase $colour }}
 {{- end }}
 {{- range $i := until (int .Values.rabbitmqCluster.spec.replicas) }}
 ---
@@ -62,7 +63,7 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ printf "%s-%s-%s-server-%d" $.Values.rabbitmqCluster.spec.containers.volumeMount.name $.Release.Name $.Values.tenantName $i | trunc 63 | trimSuffix "-" }}
+  name: {{ printf "%s-%s-server-%d" $.Values.rabbitmqCluster.spec.containers.volumeMount.name (include "kubeit-rabbit-chart.clusterName" $) $i | trunc 63 | trimSuffix "-" }}
   annotations:
     argocd.argoproj.io/sync-wave: "0"
   labels:

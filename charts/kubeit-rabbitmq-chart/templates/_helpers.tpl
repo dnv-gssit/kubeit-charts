@@ -1,11 +1,4 @@
 {{/*
-Expand the name of the chart.
-*/}}
-{{- define "kubeit-rabbit-chart.name" -}}
-{{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" }}
-{{- end }}
-
-{{/*
 Create a default fully qualified app name.
 We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
 If release name contains chart name it will be used as a full name.
@@ -46,7 +39,7 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 Selector labels
 */}}
 {{- define "kubeit-rabbit-chart.selectorLabels" -}}
-app.kubernetes.io/name: {{ printf "%s-%s" .Release.Name .Values.tenantName | quote }}
+app.kubernetes.io/name: {{ include "kubeit-rabbit-chart.clusterName" . | quote }}
 app.kubernetes.io/component: {{ default .Release.Name .Values.component }}
 {{- end }}
 
@@ -62,25 +55,25 @@ Create the name of the service account to use
 {{- end }}
 
 
-{{- define "rabbitmq.volumeMounts" -}}
-  volumeMounts:
-    - mountPath: /var/lib/rabbitmq/mnesia/
-      name: {{ .Values.spec.override.statefulSet.spec.template.spec.containers.volumeMounts.name  }}
+{{- define "kubeit-rabbit-chart.tenantName" -}}
+{{- default .Values.tenantName (default dict .Values.kubeit).tenantName -}}
 {{- end -}}
 
-{{- define "rabbitmq.initVolumeMounts" -}}
-  volumeMounts:
-    - mountPath: /var/lib/rabbitmq/mnesia/
-      name: {{ .Values.spec.override.statefulSet.spec.template.spec.initContainers.volumeMounts.name }}
+{{- define "kubeit-rabbit-chart.clusterColour" -}}
+{{- default .Values.clusterColour (default dict .Values.kubeit).clusterColour -}}
 {{- end -}}
 
+{{- define "kubeit-rabbit-chart.clusterName" -}}
+{{- printf "%s-%s" .Release.Name (include "kubeit-rabbit-chart.tenantName" .) | trunc 63 | trimSuffix "-" -}}
+{{- end -}}
 
 {{/*
 Virtual Service Host
 */}}
 
 {{- define "internaldns.host" -}}
-{{ printf "rabbitmq-%s-%s.%s.%s.%s.%s" .Values.tenantName .Release.Name .Values.clusterColour .Values.shortRegion .Values.env .Values.internalDnsDomain }}
+{{- $platform := default dict .Values.kubeit -}}
+{{- printf "rabbitmq-%s-%s.%s.%s.%s.%s" (include "kubeit-rabbit-chart.tenantName" .) .Release.Name (include "kubeit-rabbit-chart.clusterColour" .) (default .Values.shortRegion $platform.shortRegion) (default .Values.env $platform.env) (default .Values.internalDnsDomain $platform.internalDnsDomain) -}}
 {{- end -}}
 
 {{/*
@@ -94,9 +87,9 @@ Allow overriding via storageClass.name.
 {{- if .Values.persistentVolume.storageClass.name }}
 {{- .Values.persistentVolume.storageClass.name | trunc 63 | trimSuffix "-" | lower }}
 {{- else if (default false .Values.persistentVolume.storageClass.perRelease) }}
-{{- printf "azurefile-csi-%s-%s-rmq" .Values.tenantName .Release.Name | trunc 63 | trimSuffix "-" | lower }}
+{{- printf "azurefile-csi-%s-%s-rmq" (include "kubeit-rabbit-chart.tenantName" .) .Release.Name | trunc 63 | trimSuffix "-" | lower }}
 {{- else }}
 {{- /* Backwards compatible default (legacy): per-tenant StorageClass name */ -}}
-{{- printf "azurefile-csi-%s-rmq" .Values.tenantName | trunc 63 | trimSuffix "-" | lower }}
+{{- printf "azurefile-csi-%s-rmq" (include "kubeit-rabbit-chart.tenantName" .) | trunc 63 | trimSuffix "-" | lower }}
 {{- end }}
 {{- end }}

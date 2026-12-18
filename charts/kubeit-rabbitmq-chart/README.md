@@ -17,20 +17,20 @@ A Helm chart for deploying RabbitMQ in Kubernetes, customized for KubeIT environ
 
 ## Introduction
 
-This Helm chart deploys a RabbitMQ cluster in Kubernetes. It supports advanced configurations such as persistent storage, custom user management, and integration with Azure Key Vault for secrets management. The chart is designed to work seamlessly with KubeIT environments.
+This Helm chart deploys a `RabbitmqCluster` using the RabbitMQ Cluster Operator. It does not require the Messaging Topology Operator. Manage queues, virtual hosts, users and permissions through the RabbitMQ Management UI or API.
 
 ## Features
 
 - Deploy RabbitMQ with customizable replicas and resource limits.
 - Support for persistent storage using Azure File Share or AKS built-in storage classes.
-- Configurable RabbitMQ queues, users, and permissions.
+- Configurable default user credentials via `rabbitmqCluster.defaultUserSecret`.
 - Integration with Azure Key Vault for secrets management.
 - Optional creation of Kubernetes Service Accounts and Virtual Services.
-- Environment-specific configurations for interal DNS and cluster settings.
+- Environment-specific configurations for internal DNS and cluster settings.
 
 ## External Secrets
 
-The Helm chart creates external secrets pulled down from tenant's Azure Key Vault. If tenant is configuring RabbitMQ using external Azure Storage Account it will create an External Secret with Storage Account credentials. And by default it will create admin user credentials. Tenants must create these secrets in KeyVault matching `azureSecretName`: `rabbitmq-admin-user` and `rabbitmq-admin-pass`
+The chart uses `externalSecrets` to sync secrets from the tenant's Azure Key Vault. Each `azureSecretName` must match a secret in the vault. By default, the chart maps `default-test-user-creds` to the `default_user.conf` key in the `rabbitmq-test-default-user` Kubernetes Secret. If you rename that Secret, update `rabbitmqCluster.defaultUserSecret` to match.
 
 ## Storage
 

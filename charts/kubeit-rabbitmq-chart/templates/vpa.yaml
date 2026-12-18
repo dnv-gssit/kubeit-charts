@@ -3,14 +3,14 @@
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
 metadata:
-  name: {{ printf "%s-%s" .Release.Name .Values.tenantName | trunc 63 | trimSuffix "-" }}
+  name: {{ include "kubeit-rabbit-chart.clusterName" . }}
   labels:
     {{- include "kubeit-rabbit-chart.labels" . | nindent 4 }}
 spec:
   targetRef:
     apiVersion: apps/v1
     kind: StatefulSet
-    name: {{ printf "%s-%s" .Release.Name .Values.tenantName | trunc 63 | trimSuffix "-" }}-server
+    name: {{ include "kubeit-rabbit-chart.clusterName" . }}-server
   updatePolicy:
     updateMode: {{ .Values.vpa.updateMode | quote }}
     {{- with .Values.vpa.minReplicas }}

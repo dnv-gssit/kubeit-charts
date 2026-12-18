@@ -9,6 +9,6 @@ spec:
   minAvailable: {{ .Values.pdb.minAvailable }}
   selector:
     matchLabels:
-      app.kubernetes.io/name: {{ printf "%s-%s" .Release.Name .Values.tenantName | trunc 63 | trimSuffix "-" }}
+      app.kubernetes.io/name: {{ include "kubeit-rabbit-chart.clusterName" . }}
 {{- end }}
 {{- end }}

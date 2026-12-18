@@ -2,7 +2,7 @@
 apiVersion: rabbitmq.com/v1beta1
 kind: RabbitmqCluster
 metadata:
-  name: {{ printf "%s-%s" .Release.Name .Values.tenantName | trunc 63 | trimSuffix "-" }}
+  name: {{ include "kubeit-rabbit-chart.clusterName" . }}
   labels:
     {{- include "kubeit-rabbit-chart.labels" . | nindent 4 }}
   annotations:
@@ -50,7 +50,7 @@ spec:
                   - mountPath: /var/lib/rabbitmq/mnesia/
                     name: {{ .Values.rabbitmqCluster.spec.containers.volumeMount.name }}
                     {{- if .Values.persistentVolume.static.perClusterSubDir }}
-                    subPath: {{ .Values.clusterColour }}
+                    subPath: {{ include "kubeit-rabbit-chart.clusterColour" . }}
                     {{- end }}
                 {{- end }}
                 {{- if .Values.persistentVolume.env }}
@@ -89,7 +89,7 @@ spec:
                   - mountPath: /var/lib/rabbitmq/mnesia/
                     name: {{ .Values.rabbitmqCluster.spec.initContainers.volumeMount.name }}
                     {{- if .Values.persistentVolume.static.perClusterSubDir }}
-                    subPath: {{ .Values.clusterColour }}
+                    subPath: {{ include "kubeit-rabbit-chart.clusterColour" . }}
                     {{- end }}
                 {{- end }}
             volumes:

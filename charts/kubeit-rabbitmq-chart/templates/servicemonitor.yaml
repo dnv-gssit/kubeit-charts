@@ -2,10 +2,10 @@
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
-  name: {{ printf "sm-%s-%s" .Release.Name .Values.tenantName | trunc 63 | trimSuffix "-" }}
+  name: {{ printf "sm-%s" (include "kubeit-rabbit-chart.clusterName" .) | trunc 63 | trimSuffix "-" }}
   labels:
     {{- include "kubeit-rabbit-chart.labels" . | nindent 4 }}
-    tenant: {{ .Values.tenantName }}
+    tenant: {{ include "kubeit-rabbit-chart.tenantName" . }}
 spec:
   endpoints:
   - port: prometheus-tls

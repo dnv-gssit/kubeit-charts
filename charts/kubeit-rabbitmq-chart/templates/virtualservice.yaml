@@ -22,7 +22,7 @@ spec:
         prefix: /
     route:
     - destination:
-        host: {{ printf "%s-%s" .Release.Name .Values.tenantName }}.{{ .Release.Namespace }}.svc.cluster.local
+        host: {{ include "kubeit-rabbit-chart.clusterName" . }}.{{ .Release.Namespace }}.svc.cluster.local
         port:
           number: {{ .Values.service.uiPort }}
     timeout: 30s
@@ -81,7 +81,7 @@ spec:
       {{- end }}
     route:
     - destination:
-        host: {{ printf "%s-%s" .Release.Name .Values.tenantName }}.{{ .Release.Namespace }}.svc.cluster.local
+        host: {{ include "kubeit-rabbit-chart.clusterName" . }}.{{ .Release.Namespace }}.svc.cluster.local
         port:
           number: {{ .Values.service.amqpsPort }}
 {{- end }}

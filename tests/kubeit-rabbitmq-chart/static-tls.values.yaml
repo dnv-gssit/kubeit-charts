@@ -1,5 +1,11 @@
 ---
-clusterColour: green
+tenantName: legacy
+kubeit:
+  tenantName: tenant2
+  clusterColour: green
+  shortRegion: eus2
+  env: nonprod
+  internalDnsDomain: example.org
 persistentVolume:
   storageClass:
     perRelease: true
