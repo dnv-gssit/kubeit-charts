@@ -32,6 +32,13 @@ This Helm chart deploys a `RabbitmqCluster` using the RabbitMQ Cluster Operator.
 
 The chart uses `externalSecrets` to sync secrets from the tenant's Azure Key Vault. Each `azureSecretName` must match a secret in the vault. By default, the chart maps `default-test-user-creds` to the `default_user.conf` key in the `rabbitmq-test-default-user` Kubernetes Secret. If you rename that Secret, update `rabbitmqCluster.defaultUserSecret` to match.
 
+```
+az keyvault secret set \
+  --vault-name <vaultname> \
+  --name rabbitmq-test-default-user \
+  --file default_user.conf \
+  --output none
+```
 ## Storage
 
 RabbitMQ persists its data (the Mnesia database) to an Azure File Share. The chart attaches that share using **static provisioning**: you (or Terraform) pre-create the storage account and file share, and the chart renders a `PersistentVolume` (plus a bound PVC that the RabbitMQ StatefulSet adopts) that references it directly.
