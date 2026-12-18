@@ -453,7 +453,7 @@ spec:
   gateways:
   - istio-system/global-internaluse-gateway
   hosts:
-  - rabbitmq-tenant2-release-name.green.we.dev.kubeit-int.dnv.com
+  - rabbitmq-tenant2-release-name.green.eus2.nonprod.example.org
   http:
   - match:
     - uri:
@@ -478,12 +478,12 @@ spec:
   gateways:
   - istio-system/global-internaluse-gateway
   hosts:
-  - rabbitmq-tenant2-release-name.green.we.dev.kubeit-int.dnv.com
+  - rabbitmq-tenant2-release-name.green.eus2.nonprod.example.org
   tls:
   - match:
     - port: 5671
       sniHosts:
-      - rabbitmq-tenant2-release-name.green.we.dev.kubeit-int.dnv.com
+      - rabbitmq-tenant2-release-name.green.eus2.nonprod.example.org
     route:
     - destination:
         host: release-name-tenant2.default.svc.cluster.local
