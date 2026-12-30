@@ -401,6 +401,7 @@ drSettings:
 
 # Argocd Image updater spec
 # https://argocd-image-updater.readthedocs.io/en/stable/
+# optional imageUpdater.namespace to define namespace
 imageUpdater: {}
 
 # KubeIT injected values
