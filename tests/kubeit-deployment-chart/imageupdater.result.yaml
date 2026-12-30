@@ -87,7 +87,6 @@ spec:
           name: image.name
           tag: image.tag
     namePattern: example
-  namespace: argocd
   writeBackConfig:
     gitConfig:
       branch: main:image-updater-{{range .Images}}{{.Name}}-{{.NewTag}}{{end}}

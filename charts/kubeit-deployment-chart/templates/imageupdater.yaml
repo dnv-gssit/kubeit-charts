@@ -8,5 +8,5 @@ metadata:
   namespace: {{ .Values.imageUpdater.namespace }}
 {{- end }}
 spec:
-  {{- toYaml .Values.imageUpdater | nindent 2 }}
+  {{- toYaml (omit .Values.imageUpdater "namespace") | nindent 2 }}
 {{- end }}
