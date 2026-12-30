@@ -1,0 +1,12 @@
+{{- if .Values.imageUpdater }}
+---
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+metadata:
+  name: {{ include "services-chart.fullname" . }}-iu
+{{- if hasKey .Values.imageUpdater "namespace" }}
+  namespace: {{ .Values.imageUpdater.namespace }}
+{{- end }}
+spec:
+  {{- toYaml .Values.imageUpdater | nindent 2 }}
+{{- end }}
