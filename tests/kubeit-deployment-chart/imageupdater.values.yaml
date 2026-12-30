@@ -1,0 +1,25 @@
+---
+imageUpdater:
+  namespace: argocd
+  writeBackConfig:
+    method: "git:secret:git-creds"
+    gitConfig:
+      repository: "https://github.com/dnv-gssit/gssit-kubeit-tenant2.git"
+      branch: "main:image-updater-{{range .Images}}{{.Name}}-{{.NewTag}}{{end}}"
+      writeBackTarget: "helmvalues:/dev/self-dev033/example.yaml"
+      pullRequest:
+        github: {}
+        labels:
+          - image-update
+          - automated
+  applicationRefs:
+    - namePattern: "example"
+      images:
+        - alias: app
+          imageName: kubeitglobalsvcauxacrwe.azurecr.io/testimage/nginx-unprivileged
+          commonUpdateSettings:
+            updateStrategy: semver
+          manifestTargets:
+            helm:
+              name: image.name
+              tag: image.tag

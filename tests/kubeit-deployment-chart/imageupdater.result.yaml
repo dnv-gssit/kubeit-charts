@@ -1,0 +1,100 @@
+---
+# Source: kubeit-deployment-chart/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: release-name-kubeit-deployment-chart
+  labels:
+    app.kubernetes.io/name: kubeit-deployment-chart
+    app.kubernetes.io/instance: release-name
+    app.kubernetes.io/managed-by: Helm
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    app.kubernetes.io/name: kubeit-deployment-chart
+    app.kubernetes.io/instance: release-name
+---
+# Source: kubeit-deployment-chart/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: release-name-kubeit-deployment-chart
+  labels:
+    app.kubernetes.io/name: kubeit-deployment-chart
+    app.kubernetes.io/instance: release-name
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kubeit-deployment-chart
+      app.kubernetes.io/instance: release-name
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: kubeit-deployment-chart
+        app.kubernetes.io/instance: release-name
+        app.kubernetes.io/managed-by: Helm
+    spec:
+      securityContext:
+        runAsGroup: 101
+        runAsNonRoot: true
+        runAsUser: 101
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: kubeit-deployment-chart
+          image: nginxinc/nginx-unprivileged:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            runAsGroup: 101
+            runAsNonRoot: true
+            runAsUser: 101
+          resources:
+            limits:
+              memory: 64Mi
+            requests:
+              cpu: 10m
+              memory: 64Mi
+---
+# Source: kubeit-deployment-chart/templates/imageupdater.yaml
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+metadata:
+  name: release-name-kubeit-deployment-chart-iu
+  namespace: argocd
+spec:
+  applicationRefs:
+  - images:
+    - alias: app
+      commonUpdateSettings:
+        updateStrategy: semver
+      imageName: kubeitglobalsvcauxacrwe.azurecr.io/testimage/nginx-unprivileged
+      manifestTargets:
+        helm:
+          name: image.name
+          tag: image.tag
+    namePattern: example
+  writeBackConfig:
+    gitConfig:
+      branch: main:image-updater-{{range .Images}}{{.Name}}-{{.NewTag}}{{end}}
+      pullRequest:
+        github: {}
+        labels:
+        - image-update
+        - automated
+      repository: https://github.com/dnv-gssit/gssit-kubeit-tenant2.git
+      writeBackTarget: helmvalues:/dev/self-dev033/example.yaml
+    method: git:secret:git-creds

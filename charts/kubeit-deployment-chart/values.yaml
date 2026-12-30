@@ -399,6 +399,11 @@ drSettings:
     # azure.workload.identity/client-id: 11111111-2222-3333-4444-555555555555
     # azure.workload.identity/tenant-id: adf10e2b-b6e9-41d6-be2f-c12bb566019c
 
+# Argocd Image updater spec
+# https://argocd-image-updater.readthedocs.io/en/stable/
+# optional imageUpdater.namespace to define namespace
+imageUpdater: {}
+
 # KubeIT injected values
 # https://docs.kubeit-int.dnv.com/onboarding/deployments-scenarios/?h=ingresstype#helm-chart-deployments
 # kubeit:
